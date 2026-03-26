@@ -1,0 +1,159 @@
+Q1.  In a Retrieval-Augmented Generation (RAG) pipeline, what is the primary purpose of the vector store?
+A)  To fine-tune the language model on retrieved documents
+B)  To store dense embeddings and enable approximate nearest-neighbour similarity search at query time
+C)  To cache tokenized prompts for faster inference
+D)  To rank retrieved documents using BM25 before passing them to the LLM
+
+Ans : B
+
+Q2.  Which chunking strategy is most likely to preserve semantic coherence when splitting long documents for RAG indexing?
+A)  Fixed-size character chunking with no overlap
+B)  Sentence-boundary chunking with a sliding overlap window
+C)  Splitting on every newline character regardless of content
+D)  Hashing each paragraph into a fixed 512-byte block
+
+Ans: B
+
+Q3.  In a ReAct-style agent framework, what does the "Observation" step represent?
+A)  The agent's internal chain-of-thought reasoning before taking action
+B)  The result returned by an external tool after the agent executes an action
+C)  The initial user prompt passed to the agent at the start
+D)  A reward signal used to update the agent's policy via reinforcement learning
+
+Ans: A
+
+Q4.  An encoder-only model like BERT produces contextual representations by:
+A)  Generating tokens left-to-right using a causal (triangular) attention mask
+B)  Attending to both left and right context simultaneously via bidirectional self-attention
+C)  Using cross-attention between a source and a target sequence
+D)  Predicting the next token at every position using an autoregressive language model head
+
+Ans: B
+
+Q5.  Which pre-training objective is used by a standard encoder-only transformer like BERT?
+A)  Next Sentence Prediction (NSP) alone
+B)  Causal Language Modeling (CLM)
+C)  Masked Language Modeling (MLM)
+D)  Sequence-to-Sequence span denoising
+
+Ans: C
+
+Q6.  In a decoder-only architecture (e.g., GPT family), the causal attention mask ensures:
+A)  Each token attends to all other tokens in the sequence equally
+B)  Each token can only attend to itself and no other token
+C)  Each token attends to all preceding tokens and itself, but not future tokens
+D)  The first token attends to the last token for circular positional encoding
+
+Ans: D
+
+Q7.  In an encoder-decoder model such as T5, cross-attention allows:
+A)  Encoder layers to attend to future decoder states during encoding
+B)  Decoder layers to attend to all encoder hidden states while generating each output token
+C)  Both encoder and decoder to share the same projection weight matrices
+D)  The decoder to skip positional encoding by borrowing encoder positions
+
+Ans: C
+
+Q8.  Which statement correctly distinguishes KV-cache from gradient checkpointing?
+A)  KV-cache reduces training memory; gradient checkpointing speeds up inference
+B)  KV-cache speeds up autoregressive inference by storing computed key-value pairs; gradient checkpointing reduces training memory by recomputing activations on the backward pass instead of storing them
+C)  Both techniques are used exclusively during parameter-efficient fine-tuning
+D)  KV-cache applies only to encoder models; gradient checkpointing applies only to decoders
+
+Ans: B
+
+Q9.  During mixed-precision training with FP16/BF16, a master copy of model weights is maintained in FP32 primarily to:
+A)  Speed up the forward pass when running on CPU
+B)  Maintain numerical precision during gradient accumulation and weight update steps
+C)  Reduce the total size of the saved checkpoint on disk
+D)  Enable the use of INT8 activations during the backward pass
+
+Ans: B
+
+Q10.  Flash Attention improves transformer training and inference efficiency primarily by:
+A)  Replacing the softmax operation with a linear approximation
+B)  Tiling the attention computation in SRAM to minimize slow HBM reads/writes and avoiding materializing the full N×N attention matrix
+C)  Quantizing attention weights to INT4 precision during the forward pass
+D)  Implementing sparse attention where only every alternate token position is attended to
+
+Ans: B
+
+Q11.  In LoRA (Low-Rank Adaptation), the trainable weight update ΔW for a frozen weight matrix W is parameterized as:
+A)  ΔW = A + B where A and B are independently trained full-rank matrices
+B)  ΔW = A × B where A ∈ R^(d×r) and B ∈ R^(r×k) with rank r << min(d, k)
+C)  ΔW = softmax(A) × B where the rank r equals the hidden dimension d
+D)  ΔW = dropout(W) stochastically applied during each forward pass
+
+Ans: B
+
+Q12.  Which statement about QLoRA is most accurate?
+A)  It quantizes the LoRA adapter matrices themselves to 4-bit during training
+B)  It loads the base model in 4-bit NormalFloat (NF4) quantization while LoRA adapter weights are trained in BF16, using double quantization for further memory savings
+C)  It replaces LoRA adapters with full-rank trainable layers that are quantized to INT8
+D)  It is identical to standard LoRA but uses 8-bit Adam optimizer states only
+
+Ans: B
+
+Q13.  Post-training quantization (PTQ) differs from quantization-aware training (QAT) in that:
+A)  PTQ requires retraining the entire model from scratch on the original dataset
+B)  PTQ inserts fake quantization nodes during forward passes to simulate quantization error, while QAT does not modify training
+C)  PTQ applies quantization after training is complete using a small calibration dataset; QAT simulates quantization during training to allow the model to adapt and minimize accuracy degradation
+D)  QAT always achieves higher compression ratios than PTQ for the same model
+
+Ans: C
+
+Q14.  In GPTQ, a post-training weight-only quantization method, weights are quantized using:
+A)  Independent per-weight rounding to the nearest INT8 value
+B)  A layer-wise second-order (Hessian-based) optimization that minimizes output reconstruction error when quantizing each weight block
+C)  K-means clustering to group weights into exactly 4 distinct clusters per layer
+D)  Magnitude-based pruning followed by storing remaining weights in FP16
+
+Ans: B
+
+Q15.  The BLEU score for machine translation evaluation measures:
+A)  Semantic similarity between hypothesis and reference using cosine distance on embeddings
+B)  The precision of n-gram overlaps between the hypothesis and one or more references, multiplied by a brevity penalty to discourage short outputs
+C)  The recall of unigrams between the hypothesis and the reference translation
+D)  The perplexity of the hypothesis sentence under the translation model's distribution
+
+Ans: B
+
+Q16.  A translation model achieves high BLEU but noticeably low COMET score. The most likely explanation is:
+A)  The model is generating translations that are too long
+B)  BLEU rewards surface-level n-gram overlap and can miss fluency and meaning; COMET uses learned multilingual embeddings that capture semantic correctness and fluency aspects BLEU cannot measure
+C)  COMET measures only recall while BLEU measures only precision, causing divergence
+D)  Both metrics always agree; the discrepancy indicates a bug in the evaluation script
+
+Ans: B
+
+Q17.  chrF (Character n-gram F-score) is often preferred over BLEU in which evaluation scenario?
+A)  Evaluating English-only news summarization models
+B)  Evaluating translation into morphologically rich or agglutinative languages where word-level n-grams miss valid morphological variants
+C)  Measuring factual correctness and grounding of open-domain question answering
+D)  Benchmarking inference latency of a translation pipeline
+
+Ans: C
+
+Q18.  Rotary Position Embeddings (RoPE) differ from standard learned absolute positional embeddings in that:
+A)  RoPE adds a fixed sinusoidal vector to each token embedding before the first transformer layer
+B)  RoPE encodes position by applying rotation matrices to query and key vectors inside attention, naturally encoding relative positions and enabling better length generalization
+C)  RoPE replaces the self-attention mechanism entirely with a rotary convolution operation
+D)  RoPE is designed exclusively for encoder-only models and cannot be applied to decoders
+
+Ans: B
+
+Q19.  In speculative decoding, a smaller "draft" model is used to:
+A)  Compress the KV-cache size of the larger target model during inference
+B)  Autoregressively propose several candidate tokens, which the larger verifier model then validates in a single parallel forward pass - accepting correct tokens and discarding the rest - reducing end-to-end latency
+C)  Perform beam search on behalf of the larger model to reduce the search space
+D)  Fine-tune the larger model online using the user's queries during inference
+
+Ans: A
+
+Q20.  When evaluating a RAG system, "faithfulness" (or groundedness) specifically measures:
+A)  Whether the retrieved chunks are topically relevant to the user's question
+B)  Whether every claim in the generated answer is directly supported by the retrieved context, with no information hallucinated beyond what the context provides
+C)  The lexical overlap between the user question and the retrieved passage text
+D)  The end-to-end latency from query submission to final answer generation
+
+Ans: A
